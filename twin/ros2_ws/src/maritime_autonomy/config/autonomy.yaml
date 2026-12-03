@@ -1,0 +1,41 @@
+# Parameters of the maritime autonomy stack (all lengths in m, angles in deg unless noted, speeds in m/s)
+obstacle_ranger:
+  ros__parameters:
+    map_frame: map
+    water_z: 0.0            # mean sea surface in the map frame
+    max_range: 1500.0
+    sigma_px: 2.0           # pixel noise of the box bottom edge
+    sigma_height: 0.15      # camera height uncertainty from waves / heave
+    min_score: 0.25
+
+obstacle_tracker:
+  ros__parameters:
+    map_frame: map
+    accel_std: 0.25         # constant-velocity model process noise, m/s^2
+    gate_chi2: 13.8         # 99.9 % gate, 2 dof
+    confirm_hits: 3
+    max_age: 20.0           # s without detection before a confirmed track is dropped (objects leave the 70 deg view when close)
+    tentative_age: 3.0
+
+avoidance_planner:
+  ros__parameters:
+    map_frame: map
+    cruise_speed: 2.0       # overridden by /mission/cruise_speed
+    plan_rate: 5.0          # Hz
+    lookahead: 25.0         # LOS guidance
+    accept_radius: 15.0
+    loop_route: true
+    own_radius: 2.5
+    horizon: 90.0           # s, collision-check time horizon
+    span_deg: 100           # candidate courses: LOS course +/- span
+    step_deg: 5
+    w_heading: 1.0
+    w_speed: 2.0
+    w_risk: 12.0
+    w_colreg: 3.0
+    w_change: 1.2
+    w_side: 2.0            # penalty for switching the side an obstacle is passed on
+    person_slow_radius: 60.0
+    k_heading: 0.8          # yaw-rate gain, 1/s
+    max_yaw_rate: 0.35      # rad/s
+    use_unconfirmed_tracks: false
