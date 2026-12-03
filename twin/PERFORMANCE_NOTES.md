@@ -78,7 +78,7 @@ Accuracy by sea state (identical for both cases, because the FPGA returns the sa
 
 ## 4. Video (Pi + FPGA case)
 
-`runs/videos/20261130_232217_sea_state_sweep_fpga.mp4` (5 min 32 s, 1496×880, 140 MB): the whole simulator window
+[`media/sea_state_sweep_pi_fpga.mp4`](media/sea_state_sweep_pi_fpga.mp4) (5 min 32 s, 1496×880): the whole simulator window
 (interface + 3D view) while the robot sails the sea-state sweep, Beaufort 1 → 8 (25 s of simulated time each), live
 on the Raspberry Pi 5 + Hailo-8L with the detector post-processed on the DE10-Lite. It shows the detections, the
 segmentation tint (water blue, sky grey, obstacle red), the predicted horizon (yellow), ground-truth boxes (green) and

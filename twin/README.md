@@ -15,6 +15,18 @@ FPGA**), and every result is scored live against the simulator's exact ground tr
  exact ground truth ──► recall / precision / horizon error / sea-state accuracy / latency
 ```
 
+## Demo
+
+![Digital twin sea-state sweep, Beaufort 1 to 8, sped up 20x](media/sea_state_sweep_20x.gif)
+
+The robot sails from Beaufort 1 (light air, waves about 0.1 m) to Beaufort 8 (gale, waves about 5.6 m), live on
+the real Raspberry Pi 5 + Hailo-8L with the detector's post-processing on the DE10-Lite FPGA. The view alternates
+between the chase view and the robot's camera; detections, the segmentation tint (water blue, sky grey, obstacle
+red), the predicted horizon (yellow) and ground-truth boxes (green) are drawn live. The GIF is sped up 20×.
+
+Full recording (5 min 32 s, 1496×880): [media/sea_state_sweep_pi_fpga.mp4](media/sea_state_sweep_pi_fpga.mp4).
+Results of the same setup: [PERFORMANCE_NOTES.md](PERFORMANCE_NOTES.md).
+
 ## What is simulated
 
 | Part | How |
