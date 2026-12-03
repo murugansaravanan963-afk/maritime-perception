@@ -7,6 +7,17 @@ detector's post-processing (DFL decoding, box decoding, NMS) can be offloaded to
 
 ![System overview](docs/images/system_overview.png)
 
+## Demo: digital twin, live on the real hardware
+
+![Digital twin sea-state sweep, Beaufort 1 to 8, sped up 20x](twin/media/sea_state_sweep_20x.gif)
+
+A simulated survey robot sails from calm water (Beaufort 1, waves about 0.1 m) to a gale (Beaufort 8, waves about
+5.6 m). Every camera frame goes to the real Raspberry Pi 5 + Hailo-8L, with the detector's post-processing on the
+DE10-Lite FPGA, and the results are drawn live: detections, water / sky / obstacle segmentation, the predicted
+horizon and the ground-truth boxes. Sped up 20×.
+
+**[Watch the full recording (5 min 32 s)](twin/media/sea_state_sweep_pi_fpga.mp4)** · [How the twin works](twin/README.md) · [Measured results](twin/PERFORMANCE_NOTES.md)
+
 ## What the system does
 
 | Network | Task | Input | Output |
@@ -84,6 +95,7 @@ results are required, or with a faster link than SPI.
 | `scene/train/` | Training scripts for the water, horizon, and sea-state networks |
 | `scene/deploy/` | ONNX export, Hailo compilation, Pi runner, and test-set evaluation for the scene networks |
 | `hailo/` | Detector compilation for the Hailo-8L and the Raspberry Pi scripts (baseline, FPGA client, Mode B protocol, golden model) |
+| `twin/` | Digital twin: 3D simulator, hardware-in-the-loop benchmark, Pi server, ROS 2 obstacle avoidance |
 | `sol/` | Job scripts for the ASU Sol cluster |
 | `tests/` | Tests |
 
