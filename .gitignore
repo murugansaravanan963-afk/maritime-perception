@@ -10,3 +10,7 @@ data/
 runs*/
 weights/
 *.log
+
+# Test vectors come from the vectors-v1 release, not git
+hailo/pi/fpga_vectors/
+hailo/pi/rtl_vectors/
